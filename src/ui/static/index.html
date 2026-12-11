@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Test Intelligence Platform</title>
+<!-- Applied before first paint so a stored dark preference does not flash light. -->
+<script>
+  try {
+    const stored = localStorage.getItem('uatp-theme');
+    if (stored === 'dark') document.documentElement.dataset.theme = 'dark';
+  } catch {}
+</script>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧪</text></svg>">
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="#/">
+    <span class="brand-mark">▦</span>
+    <span class="brand-text">
+      <strong>Test Intelligence</strong>
+      <small>Phase 1 · evidence-grounded generation</small>
+    </span>
+  </a>
+
+  <nav class="topnav">
+    <a href="#/" data-nav="runs">Analyses</a>
+    <a href="#/new" data-nav="new">New analysis</a>
+  </nav>
+
+  <div class="topbar-right">
+    <span id="busy-indicator" class="busy hidden" title="A run is in progress">
+      <span class="spinner"></span> Running
+    </span>
+    <button id="theme-toggle" class="icon-btn" title="Toggle theme" aria-label="Toggle theme">◐</button>
+  </div>
+</header>
+
+<main id="view" class="view">
+  <div class="loading"><span class="spinner"></span> Loading…</div>
+</main>
+
+<!-- Evidence drawer: the core of the UI. Opened from any evidence reference. -->
+<aside id="drawer" class="drawer" hidden>
+  <div class="drawer-head">
+    <div>
+      <div id="drawer-title" class="drawer-title">Source evidence</div>
+      <div id="drawer-sub" class="drawer-sub"></div>
+    </div>
+    <button id="drawer-close" class="icon-btn" aria-label="Close">✕</button>
+  </div>
+  <div id="drawer-body" class="drawer-body"></div>
+</aside>
+<div id="drawer-scrim" class="scrim" hidden></div>
+
+<div id="toast" class="toast" hidden></div>
+
+<script src="/app.js"></script>
+</body>
+</html>

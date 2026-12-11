@@ -1,0 +1,22 @@
+# Credentials — never commit these.
+.env
+.env.*
+!.env.example
+
+# Build output
+dist/
+
+# Dependencies
+node_modules/
+
+# Run artifacts: analysed source, extracted data and generated packages.
+# These can contain excerpts of whatever repository was analysed, so they are
+# excluded by default rather than as an afterthought.
+runs/
+
+# Editor / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.swp
